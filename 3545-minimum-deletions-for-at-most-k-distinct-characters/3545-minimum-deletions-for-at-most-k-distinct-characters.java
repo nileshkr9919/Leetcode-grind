@@ -1,23 +1,26 @@
 class Solution {
     public int minDeletion(String s, int k) {
-        Map<Character, Integer> map = new HashMap<>();
+        int[] freq = new int[26];
+        int distinct = 0;
 
         for (char ch : s.toCharArray()) {
-            map.put(ch, map.getOrDefault(ch, 0) + 1);
+            if (freq[ch - 'a'] == 0) {
+                distinct++;
+            }
+
+            freq[ch - 'a']++;
         }
 
-        if (map.size() <= k) {
+        if (distinct <= k) {
             return 0;
         }
 
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>(map.values());
+        Arrays.sort(freq);
 
         int deletions = 0;
-        int distinctChars = map.size();
 
-        while (distinctChars > k) {
-            deletions += minHeap.poll();
-            distinctChars--;
+        for (int i = 26 - distinct; distinct > k; i++, distinct--) {
+            deletions += freq[i];
         }
 
         return deletions;
