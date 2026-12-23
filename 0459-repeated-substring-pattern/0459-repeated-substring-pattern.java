@@ -1,6 +1,24 @@
 class Solution {
     public boolean repeatedSubstringPattern(String s) {
         int n = s.length();
-        return (s + s).substring(1, 2 * n - 1).contains(s);
+
+        for (int L = 1; L <= n / 2; L++) {
+            if (n % L != 0)
+                continue;
+
+            boolean ok = true;
+
+            for (int i = L; i < n; i++) {
+                if (s.charAt(i - L) != s.charAt(i)) {
+                    ok = false;
+                    break;
+                }
+            }
+
+            if (ok)
+                return true;
+        }
+
+        return false;
     }
 }
