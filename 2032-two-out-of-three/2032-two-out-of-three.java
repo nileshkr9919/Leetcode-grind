@@ -4,57 +4,20 @@ class Solution {
         Set<Integer> set2 = new HashSet<>();
         Set<Integer> set3 = new HashSet<>();
 
+        for (int n : nums1) set1.add(n);
+        for (int n : nums2) set2.add(n);
+        for (int n : nums3) set3.add(n);
+
         Set<Integer> res = new HashSet<>();
 
-        for (int i = 0; i < nums1.length; i++) {
-            set1.add(nums1[i]);
+        for (int n : set1) {
+            if (set2.contains(n) || set3.contains(n))
+                res.add(n);
         }
 
-        for (int i = 0; i < nums2.length; i++) {
-            set2.add(nums2[i]);
-        }
-
-        for (int i = 0; i < nums3.length; i++) {
-            set3.add(nums3[i]);
-        }
-
-        for (int i = 0; i < nums1.length; i++) {
-            int c = 0;
-            if (set1.contains(nums1[i]))
-                c++;
-            if (set2.contains(nums1[i]))
-                c++;
-            if (set3.contains(nums1[i]))
-                c++;
-
-            if (c >= 2)
-                res.add(nums1[i]);
-        }
-
-        for (int i = 0; i < nums2.length; i++) {
-            int c = 0;
-            if (set1.contains(nums2[i]))
-                c++;
-            if (set2.contains(nums2[i]))
-                c++;
-            if (set3.contains(nums2[i]))
-                c++;
-
-            if (c >= 2)
-                res.add(nums2[i]);
-        }
-
-        for (int i = 0; i < nums3.length; i++) {
-            int c = 0;
-            if (set1.contains(nums3[i]))
-                c++;
-            if (set2.contains(nums3[i]))
-                c++;
-            if (set3.contains(nums3[i]))
-                c++;
-
-            if (c >= 2)
-                res.add(nums3[i]);
+        for (int n : set2) {
+            if (set3.contains(n))
+                res.add(n);
         }
 
         return new ArrayList<Integer>(res);
